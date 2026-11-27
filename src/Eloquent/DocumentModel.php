@@ -408,6 +408,11 @@ trait DocumentModel
                 $this->castAttribute($key, $original);
         }
 
+        // as Laravel's own originalIsEquivalent() does: a cast with compare() decides
+        if ($this->isClassComparable($key)) {
+            return $this->compareClassCastableAttribute($key, $original, $attribute);
+        }
+
         return is_numeric($attribute) && is_numeric($original)
             && strcmp((string) $attribute, (string) $original) === 0;
     }
